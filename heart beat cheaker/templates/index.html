@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heartbeat Checker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Heartbeat Checker</h1>
+    <video id="video" autoplay></video>
+    <p>Place your finger on the camera lens.</p>
+    <p><strong>Estimated Heart Rate:</strong> <span id="bpm">Measuring...</span></p>
+  </div>
+
+  <script>
+    // Access webcam
+    const video = document.getElementById('video');
+    navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+      video.srcObject = stream;
+    });
+
+    // Simulated BPM update
+    setInterval(() => {
+      const bpm = Math.floor(Math.random() * (100 - 60 + 1)) + 60;
+      document.getElementById('bpm').innerText = bpm + " BPM";
+    }, 3000);  // Update every 3 seconds
+  </script>
+</body>
+</html>
